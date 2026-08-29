@@ -457,6 +457,8 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 		end
 	end
 
+	local calcedsin, calcedcos = math.sin(theta), math.cos(theta) 
+	
 	for plrid, plrCFrame:CFrame in pairs(playerPositions) do
 		if not players[plrid] then
 			createplayer(plrid,plrCFrame)
@@ -467,8 +469,8 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 		local Y = (plrCFrame.Position.Z - currentpos.Z) / Diamater
 		local ad = 0.5
 		local Position = UDim2.fromScale(
-			(X * math.cos(theta)) - (Y * math.sin(theta)) + ad,
-			(X * math.sin(theta)) + (Y * math.cos(theta)) + ad
+			(X * calcedcos) - (Y * calcedsin) + ad,
+			(X * calcedsin) + (Y * calcedcos) + ad
 		)
 
 		-- Update HP and shield bars
