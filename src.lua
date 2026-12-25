@@ -165,7 +165,7 @@ local Moderators = {
 	["Superr_Z"] = true;
 }
 local DevListed = {
-	["addictedroblox1414"] = true;
+	["AddictedProgramming"] = true;
 	["LoneBessPizza"] = true;
 	["Hail12Pink"] = true;
 	["Weldify"] = true;
