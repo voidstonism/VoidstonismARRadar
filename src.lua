@@ -439,7 +439,7 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 	local currentOrientation = Instrument:GetReading("Orientation")
 
 	local airTemp = Instrument:GetReading(`AirTemperature{UnitType}`)
-	local currentTemp = airTemp and math.round(airTemp) or "N/A"
+	local currentTemp = airTemp ~= nil and math.round(airTemp) or "N/A"
 
 	ElevationReading.Text = math.round(currentpos.Y)
 	local theta = (currentOrientation.Y < 0) and (currentOrientation.Y % 360) or currentOrientation.Y
@@ -479,7 +479,7 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 		if HPBAR and Sheild then
 			HPBAR.Size = UDim2.fromScale(Sheild:GetShieldHealth(), 1)
 		end
-
+		print(currentTemp)
 		TempDisplay.Text = currentTemp
 
 		-- Update symbol rotation
@@ -494,13 +494,15 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 		-- Temperature warning and color update
 		local ConvertedF = Instrument:GetReading(`AirTemperatureF`)
 
-		if ConvertedF < 35 then
+		if ConvertedF then
+			if ConvertedF < 35 then
 			TempDisplay.TextColor3 = Color3.fromHSV(0.629722, math.max((ConvertedF / 100) + 1.35, 0.8), 1)
 		elseif ConvertedF > 120 then
 			Beep(math.clamp(ConvertedF / 290, 0, 2))
 			TempDisplay.TextColor3 = Color3.new(0.708461, 0.000244144, 0.0933852)
 		else
 			TempDisplay.TextColor3 = Color3.new(1, 1, 1)
+		end
 		end
 
 		CheckIfLookingAtyou(plrid, plrCFrame)
