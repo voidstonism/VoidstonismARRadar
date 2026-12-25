@@ -479,7 +479,6 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 		if HPBAR and Sheild then
 			HPBAR.Size = UDim2.fromScale(Sheild:GetShieldHealth(), 1)
 		end
-		print(currentTemp)
 		TempDisplay.Text = currentTemp
 
 		-- Update symbol rotation
