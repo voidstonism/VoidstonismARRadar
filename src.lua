@@ -437,7 +437,7 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 	CPUTime1 = pilot.getCPUTime()
 	local currentpos = Instrument:GetReading("Position")
 	local currentOrientation = Instrument:GetReading("Orientation")
-	local currentTemp = math.round(Instrument:GetReading(`AirTemperature{UnitType}`))
+	local currentTemp = math.round(Instrument:GetReading(`AirTemperature{UnitType}`)) or "N/A"
 
 	ElevationReading.Text = math.round(currentpos.Y)
 	local theta = (currentOrientation.Y < 0) and (currentOrientation.Y % 360) or currentOrientation.Y
