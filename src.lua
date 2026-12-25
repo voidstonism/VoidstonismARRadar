@@ -494,7 +494,7 @@ while task.wait((CPUTime2 - CPUTime1)/50) do
 		-- Temperature warning and color update
 		local ConvertedF = Instrument:GetReading(`AirTemperatureF`)
 
-		if ConvertedF then
+		if ConvertedF ~= nil then
 			if ConvertedF < 35 then
 			TempDisplay.TextColor3 = Color3.fromHSV(0.629722, math.max((ConvertedF / 100) + 1.35, 0.8), 1)
 		elseif ConvertedF > 120 then
